@@ -85,16 +85,6 @@ jobs:
             ls package/luci-theme-carbon package/mentohust package/luci-app-mentohust
           } 2>&1 | tee /tmp/logs/05-external.log
 
-      - name: Patch fullconenat legacy xt extension init
-        run: |
-          set -o pipefail
-          {
-            cd openwrt
-            mkdir -p package/fcm/fullconenat/patches
-            cp ../patches/fullconenat/001-constructor-init.patch package/fcm/fullconenat/patches/
-            ls -l package/fcm/fullconenat/patches/
-          } 2>&1 | tee /tmp/logs/05b-fullcone-patch.log
-
       - name: Remove Ruby YJIT/ZJIT rust/host dependency
         run: |
           set -o pipefail
