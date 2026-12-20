@@ -1,0 +1,13 @@
+diff --git a/libipt_FULLCONENAT.c b/libipt_FULLCONENAT.c
+--- a/libipt_FULLCONENAT.c
++++ b/libipt_FULLCONENAT.c
+@@ -165,7 +165,8 @@ static struct xtables_target fullconenat_tg_reg = {
+ 	.x6_options	= FULLCONENAT_opts,
+ };
+
+-void _init(void)
++__attribute__((constructor))
++void libipt_FULLCONENAT_init(void)
+ {
+ 	xtables_register_target(&fullconenat_tg_reg);
+ }
