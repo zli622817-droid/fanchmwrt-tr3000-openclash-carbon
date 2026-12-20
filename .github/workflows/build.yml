@@ -15,6 +15,9 @@ jobs:
     timeout-minutes: 350
     steps:
       - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Prepare logs dir
         run: |
           mkdir -p /tmp/logs
           echo "workspace=$GITHUB_WORKSPACE" | tee /tmp/logs/00-checkout.log
@@ -79,16 +82,16 @@ jobs:
             ls package/luci-theme-carbon package/mentohust package/luci-app-mentohust
           } 2>&1 | tee /tmp/logs/05-external.log
 
-      - name: Remove Ruby YJIT rust/host dependency
+      - name: Remove Ruby YJIT/ZJIT rust/host dependency
         run: |
           set -o pipefail
           {
-            RUBY_MAKEFILE="openwrt/feeds/packages/lang/ruby/Makefile"
-            if [ -f "$RUBY_MAKEFILE" ]; then
-              echo "=== Drop Ruby YJIT rust/host dep ==="
-              sed -i -E 's/[[:space:]]RUBY_ENABLE_YJIT:rust\/host//g' "$RUBY_MAKEFILE"
+            RUBY_MAKEFILE="$(find openwrt/feeds/packages/lang/ruby -maxdepth 2 -name Makefile 2>/dev/null | head -n1)"
+            if [ -n "$RUBY_MAKEFILE" ] && [ -f "$RUBY_MAKEFILE" ]; then
+              echo "=== Drop Ruby YJIT/ZJIT rust/host dep: $RUBY_MAKEFILE ==="
+              sed -i -E 's/[[:space:]]RUBY_ENABLE_YJIT:rust\/host//g; s/[[:space:]]RUBY_ENABLE_ZJIT:rust\/host//g' "$RUBY_MAKEFILE"
             else
-              echo "WARN: Ruby Makefile not found: $RUBY_MAKEFILE"
+              echo "WARN: Ruby Makefile not found under feeds/packages/lang/ruby"
             fi
           } 2>&1 | tee /tmp/logs/06-ruby.log
 
@@ -157,6 +160,7 @@ jobs:
         run: |
           git config user.name "github-actions"
           git config user.email "actions@users.noreply.github.com"
+          git remote set-url origin "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/zli622817-droid/fanchmwrt-tr3000-openclash-carbon.git"
           git checkout --orphan logs-new >/dev/null 2>&1 || true
           git rm -rf . >/dev/null 2>&1 || true
           mkdir -p ci-logs
