@@ -1,0 +1,59 @@
+name: debug-dump-luci
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  dump:
+    name: Dump pinned luci files
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Clone baseline and update feeds
+        run: |
+          set -o pipefail
+          {
+            git clone --depth 1 -b fanchmwrt-25.12.6 https://github.com/fanchmwrt/fanchmwrt.git openwrt
+            cd openwrt
+            ./scripts/feeds update luci packages
+            ./scripts/feeds install -a
+            git -C feeds/luci rev-parse HEAD > ../luci-head.txt
+          } 2>&1 | tee /tmp/dump-clone.log
+
+      - name: Dump target files
+        run: |
+          set -o pipefail
+          mkdir -p /tmp/dump
+          {
+            cat luci-head.txt
+            for f in \
+              collections/luci-light/Makefile \
+              modules/luci-base/root/usr/share/rpcd/ucode/luci \
+              modules/luci-base/ucode/controller/admin/index.uc \
+              modules/luci-base/ucode/dispatcher.uc \
+              modules/luci-mod-status/htdocs/luci-static/resources/view/status/include/40_dhcp.js \
+              modules/luci-mod-status/htdocs/luci-static/resources/view/status/index.js \
+              themes/luci-theme-bootstrap/ucode/template/themes/bootstrap/header.ut ; do
+              echo "===== $f ====="
+              cat "openwrt/feeds/luci/$f"
+            done
+          } > /tmp/dump/luci-files.txt 2>&1
+
+      - name: Commit dump to logs branch
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@users.noreply.github.com"
+          git remote set-url origin "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/zli622817-droid/fanchmwrt-tr3000-openclash-carbon.git"
+          git checkout --orphan dump-new >/dev/null 2>&1 || true
+          git rm -rf . >/dev/null 2>&1 || true
+          mkdir -p ci-dump
+          cp /tmp/dump/luci-files.txt ci-dump/
+          cp /tmp/dump-clone.log ci-dump/ 2>/dev/null || true
+          git add -A ci-dump
+          git commit -m "dump pinned luci files" || true
+          git push -f origin HEAD:dump || true

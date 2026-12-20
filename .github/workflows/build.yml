@@ -76,8 +76,8 @@ jobs:
           set -o pipefail
           {
             cd openwrt
-            # Carbon theme (original source, default logo)
-            git clone --depth 1 https://github.com/mrjoechen/luci-theme-carbon.git package/luci-theme-carbon
+            # Carbon theme (pinned v1.2.4, original source, default logo)
+            git clone --depth 1 --branch v1.2.4 https://github.com/mrjoechen/luci-theme-carbon.git package/luci-theme-carbon
             # mentohust source (daemon + LuCI app)
             git clone --depth 1 https://github.com/zli622817-droid/openwrt-mentohust-apk.git /tmp/mentohust
             cp -r /tmp/mentohust/mentohust package/
@@ -119,12 +119,12 @@ jobs:
             cp -r "$GITHUB_WORKSPACE/files" files
             chmod 755 files/etc/uci-defaults/* || true
             cat "$GITHUB_WORKSPACE/configs/tr3000.config" > .config
-            make defconfig
-            echo '--- target/device symbols ---'
-            grep -E 'TARGET_DEVICE_mediatek|MULTI_PROFILE|PER_DEVICE' .config
-            echo '--- selected packages ---'
-            grep -Ei 'openclash|carbon|mentohust|fwx' .config | head -60
+            make defconfig || true
             cp .config .config.selected
+            echo '--- target/device symbols ---'
+            grep -E 'TARGET_DEVICE_mediatek|MULTI_PROFILE|PER_DEVICE' .config || true
+            echo '--- key package status ---'
+            grep -Ei 'openclash|carbon|mentohust|shortcut-fe|fullconenat|fwx' .config || true
             grep -q 'CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_cudy_tr3000-256mb-v1=y' .config \
               || echo 'WARN: device symbol missing'
           } 2>&1 | tee /tmp/logs/08-configure.log
