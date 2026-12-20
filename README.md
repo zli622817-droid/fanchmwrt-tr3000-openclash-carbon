@@ -15,9 +15,13 @@ GitHub Actions build of **FanchmWrt** (`fanchmwrt-25.12.6`) for **Cudy TR3000 25
 - **fwx suite**: fanchmwrt's own fwx netfilter module, daemon, shortcut-fe, fullconenat
   and fwx LuCI apps are retained.
 - **LuCI speed patch**: `patches/01-luci-speed.patch` applied to `feeds/luci`
-  (proc/stat CPU sampling, feature-probe cache, lazy ubus/uci, ETag/304, static cache,
-  deferred DHCP panel). If the patch does not apply cleanly it is skipped and logged;
-  manual merge may be needed after a luci feed update.
+  (pinned luci `75a306d`). Adapted to this baseline: translation ETag/304 + batched
+  write, lazy ubus/uci connect, atomic menu-index cache rename, deferred DHCP/first
+  load panels, static-resource version query, uhttpd-mod-ucode collection dep.
+  The upstream rpcd feature-probe cache and `/proc/stat` CPU sampling were dropped:
+  this baseline's `getFeatures` builds the result object directly and exposes no
+  `getCPUUsage` method, so those hunks do not port cleanly. If a future luci feed
+  update drifts, re-check the patch context before applying.
 
 ## Build
 

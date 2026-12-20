@@ -12,190 +12,6 @@ index d0d1997..b1baa51 100644
  
  PKG_LICENSE:=Apache-2.0
  
-diff --git a/modules/luci-base/root/usr/share/rpcd/ucode/luci b/modules/luci-base/root/usr/share/rpcd/ucode/luci
-index 08f9abd..7755fbd 100644
---- a/modules/luci-base/root/usr/share/rpcd/ucode/luci
-+++ b/modules/luci-base/root/usr/share/rpcd/ucode/luci
-@@ -3,7 +3,7 @@
- 
- 'use strict';
- 
--import { stdin, access, dirname, basename, open, popen, glob, lsdir, readfile, readlink, realpath, error } from 'fs';
-+import { stdin, access, dirname, basename, open, popen, glob, lsdir, readfile, readlink, realpath, stat, error } from 'fs';
- import { cursor } from 'uci';
- 
- import { init_list, init_index, init_enabled, conntrack_list, process_list } from 'luci.sys';
-@@ -18,6 +18,40 @@ function shellquote(s) {
- 	return `'${replace(s, "'", "'\\''")}'`;
- }
- 
-+function read_cpu_stat() {
-+	const fd = open('/proc/stat', 'r');
-+	if (!fd)
-+		return null;
-+	const line = fd.read('line');
-+	fd.close();
-+	if (!line)
-+		return null;
-+	const parts = split(trim(line), /[ \t]+/);
-+	if (parts[0] != 'cpu' || length(parts) < 8)
-+		return null;
-+	const user = +parts[1], nice = +parts[2], sys = +parts[3], idle = +parts[4],
-+	      iowait = +parts[5], irq = +parts[6], softirq = +parts[7], steal = +(parts[8] || 0);
-+	return {
-+		idle: idle + iowait,
-+		total: user + nice + sys + idle + iowait + irq + softirq + steal
-+	};
-+}
-+
-+let _cpu_stat_prev = read_cpu_stat();
-+let _cpu_usage_last = null;
-+
-+let _features_cache_key = null;
-+let _features_static_cache = null;
-+
-+function features_cache_key() {
-+	let parts = [];
-+	for (let p in [ '/lib/apk/db/installed', '/usr/lib/opkg/status', '/usr/sbin/hostapd', '/usr/sbin/wpa_supplicant' ]) {
-+		const st = stat(p);
-+		push(parts, st ? `${st.mtime}:${st.size}` : '-');
-+	}
-+	return join('|', parts);
-+}
-+
- function callPackageVersionCheck(pkg) {
- 	let version = "";
- 
-@@ -229,7 +263,16 @@ const methods = {
- 				mptcp:      access('/proc/sys/net/mptcp/enabled'),
- 			};
- 
--			const wifi_features = [ 
-+			const cache_key = features_cache_key();
-+			if (_features_static_cache && _features_cache_key == cache_key) {
-+				for (let k, v in _features_static_cache)
-+					result[k] = v;
-+				return result;
-+			}
-+
-+			let static_feats = {};
-+
-+			const wifi_features = [
- 				'11ac',
- 				'11ax',
- 				'11be',
-@@ -246,17 +289,17 @@ const methods = {
- 			];
- 
- 			if (access('/usr/sbin/hostapd')) {
--				result.hostapd = { cli: access('/usr/sbin/hostapd_cli') == true };
-+				static_feats.hostapd = { cli: access('/usr/sbin/hostapd_cli') == true };
- 
- 				for (let feature in wifi_features)
--					result.hostapd[feature] = system(`/usr/sbin/hostapd -v${feature} >/dev/null 2>/dev/null`) == 0;
-+					static_feats.hostapd[feature] = system(`/usr/sbin/hostapd -v${feature} >/dev/null 2>/dev/null`) == 0;
- 			}
- 
- 			if (access('/usr/sbin/wpa_supplicant')) {
--				result.wpasupplicant = { cli: access('/usr/sbin/wpa_cli') == true };
-+				static_feats.wpasupplicant = { cli: access('/usr/sbin/wpa_cli') == true };
- 
- 				for (let feature in wifi_features)
--					result.wpasupplicant[feature] = system(`/usr/sbin/wpa_supplicant -v${feature} >/dev/null 2>/dev/null`) == 0;
-+					static_feats.wpasupplicant[feature] = system(`/usr/sbin/wpa_supplicant -v${feature} >/dev/null 2>/dev/null`) == 0;
- 			}
- 
- 			let fd = popen('dnsmasq --version 2>/dev/null');
-@@ -268,8 +311,8 @@ const methods = {
- 					for (let opt in split(m?.[1], ' ')) {
- 						let f = replace(opt, 'no-', '', 1);
- 
--						result.dnsmasq ??= {};
--						result.dnsmasq[lc(f)] = (f == opt);
-+						static_feats.dnsmasq ??= {};
-+						static_feats.dnsmasq[lc(f)] = (f == opt);
- 					}
- 				}
- 
-@@ -280,13 +323,13 @@ const methods = {
- 
- 			if (fd) {
- 				for (let line = fd.read('line'); length(line); line = fd.read('line')) {
--					result.odhcpd ??= {};
-+					static_feats.odhcpd ??= {};
- 
- 					const m = match(line, /^Features: (.+)\n$/);
- 
- 					for (let opt in split(m?.[1], ' ')) {
- 						let f = replace(opt, 'no-', '', 1);
--						result.odhcpd[lc(f)] = (f == opt);
-+						static_feats.odhcpd[lc(f)] = (f == opt);
- 					}
- 				}
- 
-@@ -294,7 +337,7 @@ const methods = {
- 			}
- 
- 			// This check can be removed after v25 release
--			result.netifd_vrf = match(callPackageVersionCheck('netifd'), /^20[0-9][0-9]/s)?.[0] >= 2025;
-+			static_feats.netifd_vrf = match(callPackageVersionCheck('netifd'), /^20[0-9][0-9]/s)?.[0] >= 2025;
- 
- 			fd = popen('ipset --help 2>/dev/null');
- 
-@@ -307,8 +350,8 @@ const methods = {
- 						const m = match(line, /^ +([\w:,]+)\t+([0-9]+)\t/);
- 
- 						if (m) {
--							result.ipset ??= {};
--							result.ipset[m[1]] ??= +m[2];
-+							static_feats.ipset ??= {};
-+							static_feats.ipset[m[1]] ??= +m[2];
- 						}
- 					}
- 				}
-@@ -330,6 +373,11 @@ const methods = {
- 				}
- 			}
- 
-+			_features_cache_key = cache_key;
-+			_features_static_cache = static_feats;
-+			for (let k, v in static_feats)
-+				result[k] = v;
-+
- 			return result;
- 		}
- 	},
-@@ -718,17 +766,21 @@ const methods = {
- 
- 	getCPUUsage: {
- 		call: function() {
--			const fd = popen('top -n1 | awk \'/^CPU/ {printf("%d%", 100 - $8)}\'');
--			if (fd) {
--				let cpuusage = fd.read('all');
--				if (!cpuusage)
--					cpuusage = '?';
--				fd.close();
--
--				return { cpuusage: cpuusage };
--			} else {
-+			const cur = read_cpu_stat();
-+			if (!cur)
- 				return { cpuusage: error() };
-+			if (!_cpu_stat_prev) {
-+				_cpu_stat_prev = cur;
-+				return { cpuusage: _cpu_usage_last ?? '0%' };
- 			}
-+			const idle_delta = cur.idle - _cpu_stat_prev.idle;
-+			const total_delta = cur.total - _cpu_stat_prev.total;
-+			_cpu_stat_prev = cur;
-+			if (total_delta <= 0)
-+				return { cpuusage: _cpu_usage_last ?? '0%' };
-+			const usage = Math.round((1 - idle_delta / total_delta) * 100);
-+			_cpu_usage_last = `${usage}%`;
-+			return { cpuusage: _cpu_usage_last };
- 		}
- 	},
- 
 diff --git a/modules/luci-base/ucode/controller/admin/index.uc b/modules/luci-base/ucode/controller/admin/index.uc
 index d433e11..bb03e23 100644
 --- a/modules/luci-base/ucode/controller/admin/index.uc
@@ -268,21 +84,21 @@ index d433e11..bb03e23 100644
  
  	action_logout: function() {
 diff --git a/modules/luci-base/ucode/dispatcher.uc b/modules/luci-base/ucode/dispatcher.uc
-index 91b17a3..411aa97 100644
+index 99712b8..a2d8ed0 100644
 --- a/modules/luci-base/ucode/dispatcher.uc
 +++ b/modules/luci-base/ucode/dispatcher.uc
 @@ -1,7 +1,7 @@
  // Copyright 2022 Jo-Philipp Wich <jo@mein.io>
  // Licensed to the public under the Apache License 2.0.
  
--import { open, readfile, stat, glob, lsdir, unlink, basename } from 'fs';
-+import { open, readfile, stat, glob, lsdir, unlink, basename, rename, readlink } from 'fs';
+-import { open, stat, glob, lsdir, unlink, basename } from 'fs';
++import { open, stat, glob, lsdir, unlink, basename, rename, readlink } from 'fs';
  import { striptags, entityencode } from 'html';
  import { connect } from 'ubus';
  import { cursor } from 'uci';
-@@ -13,8 +13,7 @@ import { default as LuCIRuntime } from 'luci.runtime';
+@@ -13,8 +13,7 @@ import { revision as luciversion, branch as luciname } from 'luci.version';
+ import { default as LuCIRuntime } from 'luci.runtime';
  import { urldecode, urlencode } from 'luci.http';
- import { get_challenges, verify } from 'luci.authplugins';
  
 -let ubus = connect();
 -let uci = cursor();
@@ -290,7 +106,7 @@ index 91b17a3..411aa97 100644
  
  let indexcache = "/tmp/luci-indexcache";
  
-@@ -422,11 +421,14 @@ function build_pagetree() {
+@@ -421,11 +420,14 @@ function build_pagetree() {
  	}
  
  	if (cachefile) {
@@ -308,7 +124,7 @@ index 91b17a3..411aa97 100644
  		}
  	}
  
-@@ -910,6 +912,8 @@ function run_action(request_path, lang, tree, resolved, action) {
+@@ -881,6 +883,8 @@ function run_action(request_path, lang, tree, resolved, action) {
  
  dispatch = function(_http, path) {
  	http = _http;
@@ -318,19 +134,19 @@ index 91b17a3..411aa97 100644
  	let version = determine_version();
  	let lang = determine_request_language();
 diff --git a/modules/luci-mod-status/htdocs/luci-static/resources/view/status/include/40_dhcp.js b/modules/luci-mod-status/htdocs/luci-static/resources/view/status/include/40_dhcp.js
-index bada283..a360dce 100644
+index 7be0eb9..00e071d 100644
 --- a/modules/luci-mod-status/htdocs/luci-static/resources/view/status/include/40_dhcp.js
 +++ b/modules/luci-mod-status/htdocs/luci-static/resources/view/status/include/40_dhcp.js
-@@ -8,6 +8,7 @@
+@@ -18,6 +18,7 @@ const callUfpList = rpc.declare({
  
  return baseclass.extend({
  	title: _('DHCP Leases'),
 +	deferFirstLoad: true,
  
- 	load() {
- 		return Promise.all([
+ 	isMACStatic: {},
+ 	isDUIDStatic: {},
 diff --git a/modules/luci-mod-status/htdocs/luci-static/resources/view/status/index.js b/modules/luci-mod-status/htdocs/luci-static/resources/view/status/index.js
-index e9379ef..f19cea4 100644
+index 75f5ccb..112a094 100644
 --- a/modules/luci-mod-status/htdocs/luci-static/resources/view/status/index.js
 +++ b/modules/luci-mod-status/htdocs/luci-static/resources/view/status/index.js
 @@ -32,10 +32,16 @@ return view.extend({
@@ -383,7 +199,7 @@ index e9379ef..f19cea4 100644
  
  				if (includes[i].hide && !first_load)
  					continue;
-@@ -149,8 +171,14 @@ return view.extend({
+@@ -148,8 +170,14 @@ return view.extend({
  			containers.push(container);
  		}
  
@@ -401,7 +217,7 @@ index e9379ef..f19cea4 100644
  			return rv;
  		});
 diff --git a/themes/luci-theme-bootstrap/ucode/template/themes/bootstrap/header.ut b/themes/luci-theme-bootstrap/ucode/template/themes/bootstrap/header.ut
-index e23892b..37302fe 100644
+index 1e2cd26..25ed98f 100644
 --- a/themes/luci-theme-bootstrap/ucode/template/themes/bootstrap/header.ut
 +++ b/themes/luci-theme-bootstrap/ucode/template/themes/bootstrap/header.ut
 @@ -41,8 +41,8 @@
@@ -414,4 +230,5 @@ index e23892b..37302fe 100644
 +		<script src="{{ resource }}/cbi.js?v={{ version.luciversion }}"></script>
  	</head>
  
- 	<body class="lang_{{ dispatcher.lang }}" data-page="{{ entityencode(join('-', length(ctx.request_path) ? ctx.request_path : ctx.path), true) }}">
+ 	<body class="lang_{{ dispatcher.lang }} {{ entityencode(striptags(node?.title ?? ''), true) }}" data-page="{{ entityencode(join('-', ctx.request_path), true) }}">
+
