@@ -1,0 +1,7 @@
+#!/bin/sh
+# make Carbon the default LuCI theme on first boot
+[ -d /www/luci-static/carbon ] || exit 0
+uci -q set luci.themes.Carbon='/luci-static/carbon'
+uci -q set luci.main.mediaurlbase='/luci-static/carbon'
+uci -q commit luci
+exit 0

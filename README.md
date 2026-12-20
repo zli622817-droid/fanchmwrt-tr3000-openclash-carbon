@@ -1,0 +1,37 @@
+# fanchmwrt-tr3000-openclash-carbon
+
+GitHub Actions build of **FanchmWrt** (`fanchmwrt-25.12.6`) for **Cudy TR3000 256MB v1**
+(`mediatek/filogic`, device `cudy_tr3000-256mb-v1`).
+
+## Firmware composition
+
+- **Base**: fanchmwrt/fanchmwrt branch `fanchmwrt-25.12.6`
+- **OpenClash**: `luci-app-openclash` + runtime dependencies; mihomo core is downloaded
+  online on first use (not bundled).
+- **mentohust**: Ruijie authentication daemon + LuCI app, built from source
+  (`zli622817-droid/openwrt-mentohust-apk`), baked into the rootfs.
+- **Theme**: `luci-theme-carbon` (original source, default logo) set as default theme;
+  the stock `luci-theme-fanchmwrt` is not installed. Bootstrap kept as fallback.
+- **fwx suite**: fanchmwrt's own fwx netfilter module, daemon, shortcut-fe, fullconenat
+  and fwx LuCI apps are retained.
+- **LuCI speed patch**: `patches/01-luci-speed.patch` applied to `feeds/luci`
+  (proc/stat CPU sampling, feature-probe cache, lazy ubus/uci, ETag/304, static cache,
+  deferred DHCP panel). If the patch does not apply cleanly it is skipped and logged;
+  manual merge may be needed after a luci feed update.
+
+## Build
+
+Push a commit or run the `build-tr3000` workflow manually. Images land in the release
+`build-<run>`:
+
+- `sysupgrade.bin` (upgrade image)
+- factory images (where the target layout provides them)
+
+## Layout
+
+```
+.github/workflows/build.yml   # cloud build workflow
+configs/tr3000.config         # target + package selection fragment
+files/etc/uci-defaults/       # Carbon default theme on first boot
+patches/01-luci-speed.patch  # LuCI backend speed optimization
+```
