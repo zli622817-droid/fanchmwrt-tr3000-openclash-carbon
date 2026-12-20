@@ -66,6 +66,9 @@ jobs:
             echo "src-git openclash https://github.com/vernesong/OpenClash.git" >> feeds.conf.default
             ./scripts/feeds update -a
             ./scripts/feeds install -a
+            # weechat / luci-app-weechat carry a Kconfig recursive dependency cycle in
+            # this feed snapshot; neither is needed, drop them before defconfig.
+            rm -rf feeds/packages/net/weechat feeds/luci/applications/luci-app-weechat
           } 2>&1 | tee /tmp/logs/04-feeds.log
 
       - name: Add external packages (Carbon theme, mentohust)
@@ -100,8 +103,8 @@ jobs:
           set -o pipefail
           {
             cd openwrt
-            if patch -p1 --forward --dry-run < ../patches/01-luci-speed.patch; then
-              patch -p1 --forward < ../patches/01-luci-speed.patch
+            if patch -p1 -d feeds/luci --forward --dry-run < ../patches/01-luci-speed.patch; then
+              patch -p1 -d feeds/luci --forward < ../patches/01-luci-speed.patch
               echo "=== speed patch applied ==="
             else
               echo "WARN: speed patch does not apply cleanly, skipped (manual merge needed)"
