@@ -1,0 +1,10 @@
+workspace=/home/runner/work/fanchmwrt-tr3000-openclash-carbon/fanchmwrt-tr3000-openclash-carbon
+total 32
+drwxr-xr-x 7 runner runner 4096 Dec 21 04:54 .
+drwxr-xr-x 3 runner runner 4096 Dec 21 04:54 ..
+drwxr-xr-x 7 runner runner 4096 Dec 21 04:54 .git
+drwxr-xr-x 3 runner runner 4096 Dec 21 04:54 .github
+-rw-r--r-- 1 runner runner 2248 Dec 21 04:54 README.md
+drwxr-xr-x 2 runner runner 4096 Dec 21 04:54 configs
+drwxr-xr-x 3 runner runner 4096 Dec 21 04:54 files
+drwxr-xr-x 2 runner runner 4096 Dec 21 04:54 patches

@@ -1,0 +1,311 @@
+
+
+WARNING: Makefile 'package/feeds/packages/prosody/Makefile' has a dependency on 'luafilesystem5.4', which does not exist
+WARNING: Makefile 'package/feeds/packages/prosody/Makefile' has a dependency on 'luaexpat5.4', which does not exist
+WARNING: Makefile 'package/feeds/packages/prosody/Makefile' has a dependency on 'luasec5.4', which does not exist
+WARNING: Makefile 'package/feeds/packages/prosody/Makefile' has a dependency on 'luasocket5.4', which does not exist
+#
+# configuration written to .config
+#
+WARNING: Makefile 'package/feeds/packages/prosody/Makefile' has a dependency on 'luafilesystem5.4', which does not exist
+WARNING: Makefile 'package/feeds/packages/prosody/Makefile' has a dependency on 'luaexpat5.4', which does not exist
+WARNING: Makefile 'package/feeds/packages/prosody/Makefile' has a dependency on 'luasec5.4', which does not exist
+WARNING: Makefile 'package/feeds/packages/prosody/Makefile' has a dependency on 'luasocket5.4', which does not exist
+#
+# configuration written to .config
+#
+--- target/device symbols ---
+CONFIG_TARGET_MULTI_PROFILE=y
+CONFIG_TARGET_PER_DEVICE_ROOTFS=y
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_wavlink_wl-wn573hx3 is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_abt_asr3000 is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_acelink_ew-7886cax is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_acer_vero-w6m is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_acer_predator-w6 is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_acer_predator-w6d is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_acer_predator-w6x-ubootmod is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_acer_predator-w6x-stock is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_smartrg_sdg-8612 is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_smartrg_sdg-8614 is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_smartrg_sdg-8622 is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_smartrg_sdg-8632 is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_smartrg_sdg-8733 is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_smartrg_sdg-8733a is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_smartrg_sdg-8734 is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_airpi_ap3000m is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_hiveton_h5000m is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_airtel_aap4221zy is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_arcadyan_mozart is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_asiarf_ap7986-003 is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_asus_rt-ax57m is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_asus_rt-ax52 is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_asus_rt-ax59u is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_asus_tuf-ax4200 is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_asus_tuf-ax4200q is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_asus_tuf-ax6000 is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_asus_zenwifi-bt8 is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_asus_zenwifi-bt8-ubootmod is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_bananapi_bpi-r3 is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_bananapi_bpi-r3-mini is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_bananapi_bpi-r4 is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_bananapi_bpi-r4-poe is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_bananapi_bpi-r4-lite is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_bazis_ax3000wm is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_buffalo_wsr-6000ax8 is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_cetron_ct3003 is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_cmcc_a10-ubootmod is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_cmcc_a10-stock is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_cmcc_rax3000m is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_comfast_cf-e393ax is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_comfast_cf-wr632ax is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_comfast_cf-wr632ax-ubootmod is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_confiabits_mt7981 is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_creatlentem_clt-r30b1 is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_creatlentem_clt-r30b1-ubi is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_creatlentem_clt-r30b1-112m is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_cudy_ap3000outdoor-v1 is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_cudy_ap3000-v1 is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_cudy_ap3000wall-v1 is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_cudy_m3000-v1 is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_cudy_m3000-v1-ubootmod is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_cudy_m3000-v2-yt8821 is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_cudy_m3000-v2-yt8821-ubootmod is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_cudy_re3000-v1 is not set
+CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_cudy_tr3000-256mb-v1=y
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_cudy_tr3000-v1 is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_cudy_tr3000-v1-ubootmod is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_cudy_wbr3000uax-v1 is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_cudy_wbr3000uax-v1-ubootmod is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_cudy_wr3000-v1 is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_cudy_wr3000e-v1 is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_cudy_wr3000e-v1-ubootmod is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_cudy_wr3000h-v1 is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_cudy_wr3000h-v1-ubootmod is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_cudy_wr3000p-v1 is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_cudy_wr3000p-v1-ubootmod is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_cudy_wr3000s-v1 is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_cudy_wr3000s-v1-ubootmod is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_cudy_wr3000u-v1 is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_dlink_aquila-pro-ai-e30-a1 is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_dlink_aquila-pro-ai-m30-a1 is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_dlink_aquila-pro-ai-m60-a1 is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_konka_komi-a31 is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_edgecore_eap111 is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_elecom_wrc-x3000gs3 is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_gatonetworks_gdsp is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_glinet_gl-mt2500-airoha is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_glinet_gl-mt2500 is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_glinet_gl-mt3000 is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_glinet_gl-mt3600be is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_glinet_gl-mt6000 is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_glinet_gl-x3000 is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_glinet_gl-xe3000 is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_netis_nx30v2 is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_globitel_bt-r320 is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_h3c_magic-nx30-pro is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_h3c_magic-nx30-pro-stock is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_huasifei_wh3000 is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_huasifei_wh3000-pro-emmc is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_huasifei_wh3000-pro-nand is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_huasifei_wh3000r-nand is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_imou_hx21 is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_iptime_ax3000m is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_iptime_ax3000q is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_iptime_ax3000se is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_iptime_ax3000sm is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_iptime_ax7800m-6e is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_jcg_q30-pro is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_jcg_q30-pro-stock is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_jdcloud_re-cp-03 is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_jiorouter_ax6000-jidu6101 is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_jiorouter_ax6000-jidu6j01 is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_kebidumei_ax3000-u22 is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_keenetic_kap-630 is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_keenetic_kn-1812 is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_keenetic_kn-3711 is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_keenetic_kn-3811 is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_keenetic_kn-3911 is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_livinet_li320 is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_mediatek_mt7981-rfb is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_mediatek_mt7986a-rfb-nand is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_mediatek_mt7987a-rfb is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_mediatek_mt7988a-rfb is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_mediatek_mt7986b-rfb is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_mercusys_mr80x-v3 is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_mercusys_mr85x is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_mercusys_mr90x-v1 is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_mercusys_mr90x-v1-ubi is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_netcore_n60 is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_netcore_n60-pro is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_netcraze_nap-630 is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_netcraze_nc-1812 is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_netgear_eax17 is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_netgear_wax220 is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_netis_eap930-v1 is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_netis_n6-v2 is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_netis_nx31 is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_netis_nx32u is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_nokia_ea0326gmp is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_nradio_c8-668gl is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_openembed_som7981 is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_openfi_6c is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_openwrt_one is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_qihoo_360t7 is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_qihoo_360t7-ubi is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_routerich_ax3000 is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_routerich_ax3000-ubootmod is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_routerich_ax3000-v1 is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_routerich_be7200 is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_ruijie_rg-x60-pro is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_snr_snr-cpe-ax2 is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_teltonika_rutc50 is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_tenbay_wr3000k is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_teralink_tl3020-256mb is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_totolink_x6000r is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_tplink_archer-ax80-v1 is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_tplink_archer-ax80-v1-eu is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_tplink_be450 is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_tplink_eap683-lr is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_tplink_f65-v1 is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_tplink_fr365-v1 is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_tplink_re6000xd is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_tplink_tl-xdr4288 is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_tplink_tl-xdr6086 is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_tplink_tl-xdr6088 is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_tplink_tl-xtr8488 is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_ubnt_unifi-6-plus is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_widelantech_wap430x is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_unielec_u7981-01-emmc is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_unielec_u7981-01-nand is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_wavlink_wl-wn536ax6-a is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_wavlink_wl-wn551x3 is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_wavlink_wl-wn586x3 is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_wavlink_wl-wn586x3b is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_wavlink_wl-wnt100x3 is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_wavlink_wl-wnt100x3-ubootmod is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_xiaomi_mi-router-ax3000t is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_xiaomi_mi-router-ax3000t-ubootmod is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_xiaomi_mi-router-wr30u-ubootmod is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_xiaomi_mi-router-wr30u-stock is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_xiaomi_redmi-router-ax6000-ubootmod is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_xiaomi_redmi-router-ax6000-stock is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_yuncore_ax835 is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_zbtlink_zbt-z8102ax is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_zbtlink_zbt-z8102ax-v2 is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_zbtlink_zbt-z8103ax is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_zbtlink_zbt-z8103ax-c is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_zbtlink_zbt-z8106ax-t is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_zbtlink_zbt-z8106ax-s is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_zyxel_ex5601-t0-ubootmod is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_zyxel_ex5601-t0-stock is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_zyxel_ex5700-telenor is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_zyxel_nwa50ax-pro is not set
+# CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_zyxel_wx5600-t0-ubootmod is not set
+--- key package status ---
+CONFIG_DEFAULT_fwxd=y
+CONFIG_MODULE_DEFAULT_fwxd=y
+CONFIG_DEFAULT_kmod-fwx=y
+CONFIG_MODULE_DEFAULT_kmod-fwx=y
+CONFIG_DEFAULT_kmod-shortcut-fe=y
+CONFIG_MODULE_DEFAULT_kmod-shortcut-fe=y
+CONFIG_DEFAULT_libfwx_common=y
+CONFIG_MODULE_DEFAULT_libfwx_common=y
+CONFIG_DEFAULT_luci-app-fwx-appfilter=y
+CONFIG_MODULE_DEFAULT_luci-app-fwx-appfilter=y
+CONFIG_DEFAULT_luci-app-fwx-dashboard=y
+CONFIG_MODULE_DEFAULT_luci-app-fwx-dashboard=y
+CONFIG_DEFAULT_luci-app-fwx-dashboard-setting=y
+CONFIG_MODULE_DEFAULT_luci-app-fwx-dashboard-setting=y
+CONFIG_DEFAULT_luci-app-fwx-fastnat=y
+CONFIG_MODULE_DEFAULT_luci-app-fwx-fastnat=y
+CONFIG_DEFAULT_luci-app-fwx-feature=y
+CONFIG_MODULE_DEFAULT_luci-app-fwx-feature=y
+CONFIG_DEFAULT_luci-app-fwx-firewall=y
+CONFIG_MODULE_DEFAULT_luci-app-fwx-firewall=y
+CONFIG_DEFAULT_luci-app-fwx-mac-blacklist=y
+CONFIG_MODULE_DEFAULT_luci-app-fwx-mac-blacklist=y
+CONFIG_DEFAULT_luci-app-fwx-macfilter=y
+CONFIG_MODULE_DEFAULT_luci-app-fwx-macfilter=y
+CONFIG_DEFAULT_luci-app-fwx-network=y
+CONFIG_MODULE_DEFAULT_luci-app-fwx-network=y
+CONFIG_DEFAULT_luci-app-fwx-record=y
+CONFIG_MODULE_DEFAULT_luci-app-fwx-record=y
+CONFIG_DEFAULT_luci-app-fwx-record-whitelist=y
+CONFIG_MODULE_DEFAULT_luci-app-fwx-record-whitelist=y
+CONFIG_DEFAULT_luci-app-fwx-resources=y
+CONFIG_MODULE_DEFAULT_luci-app-fwx-resources=y
+CONFIG_DEFAULT_luci-app-fwx-session-stat=y
+CONFIG_MODULE_DEFAULT_luci-app-fwx-session-stat=y
+CONFIG_DEFAULT_luci-app-fwx-system=y
+CONFIG_MODULE_DEFAULT_luci-app-fwx-system=y
+CONFIG_DEFAULT_luci-app-fwx-traffic-stat=y
+CONFIG_MODULE_DEFAULT_luci-app-fwx-traffic-stat=y
+CONFIG_DEFAULT_luci-app-fwx-user=y
+CONFIG_MODULE_DEFAULT_luci-app-fwx-user=y
+CONFIG_DEFAULT_luci-app-fwx-user-record=y
+CONFIG_MODULE_DEFAULT_luci-app-fwx-user-record=y
+CONFIG_DEFAULT_luci-app-fwx-wireless=y
+CONFIG_MODULE_DEFAULT_luci-app-fwx-wireless=y
+CONFIG_FEED_openclash=y
+CONFIG_PACKAGE_fwxd=y
+CONFIG_PACKAGE_libfwx_common=y
+CONFIG_PACKAGE_kmod-fwx=y
+# CONFIG_PACKAGE_kmod-ipt-fullconenat is not set
+CONFIG_PACKAGE_kmod-shortcut-fe=y
+CONFIG_PACKAGE_luci-app-fwx-app-center=y
+CONFIG_PACKAGE_luci-app-fwx-appfilter=y
+CONFIG_PACKAGE_luci-app-fwx-dashboard=y
+CONFIG_PACKAGE_luci-app-fwx-dashboard-setting=y
+CONFIG_PACKAGE_luci-app-fwx-fastnat=y
+CONFIG_PACKAGE_luci-app-fwx-feature=y
+CONFIG_PACKAGE_luci-app-fwx-firewall=y
+CONFIG_PACKAGE_luci-app-fwx-mac-blacklist=y
+CONFIG_PACKAGE_luci-app-fwx-macfilter=y
+CONFIG_PACKAGE_luci-app-fwx-network=y
+CONFIG_PACKAGE_luci-app-fwx-record=y
+CONFIG_PACKAGE_luci-app-fwx-record-whitelist=y
+CONFIG_PACKAGE_luci-app-fwx-resources=y
+CONFIG_PACKAGE_luci-app-fwx-session-stat=y
+CONFIG_PACKAGE_luci-app-fwx-system=y
+CONFIG_PACKAGE_luci-app-fwx-traffic-stat=y
+CONFIG_PACKAGE_luci-app-fwx-user=y
+CONFIG_PACKAGE_luci-app-fwx-user-record=y
+CONFIG_PACKAGE_luci-app-fwx-wireless=y
+CONFIG_PACKAGE_luci-app-mentohust=y
+CONFIG_PACKAGE_luci-app-openclash=y
+CONFIG_PACKAGE_luci-theme-carbon=y
+# CONFIG_PACKAGE_luci-i18n-carbon-de is not set
+# CONFIG_PACKAGE_luci-i18n-carbon-es is not set
+# CONFIG_PACKAGE_luci-i18n-carbon-fr is not set
+# CONFIG_PACKAGE_luci-i18n-carbon-it is not set
+# CONFIG_PACKAGE_luci-i18n-carbon-ja is not set
+# CONFIG_PACKAGE_luci-i18n-carbon-ko is not set
+# CONFIG_PACKAGE_luci-i18n-carbon-pt-br is not set
+# CONFIG_PACKAGE_luci-i18n-carbon-ru is not set
+# CONFIG_PACKAGE_luci-i18n-carbon-tr is not set
+# CONFIG_PACKAGE_luci-i18n-carbon-vi is not set
+# CONFIG_PACKAGE_luci-i18n-carbon-zh-cn is not set
+# CONFIG_PACKAGE_luci-i18n-carbon-zh-tw is not set
+# CONFIG_PACKAGE_luci-i18n-fwx-app-center-zh-cn is not set
+# CONFIG_PACKAGE_luci-i18n-fwx-appfilter-zh-cn is not set
+# CONFIG_PACKAGE_luci-i18n-fwx-dashboard-setting-zh-cn is not set
+# CONFIG_PACKAGE_luci-i18n-fwx-dashboard-zh-cn is not set
+# CONFIG_PACKAGE_luci-i18n-fwx-fastnat-zh-cn is not set
+# CONFIG_PACKAGE_luci-i18n-fwx-feature-zh-cn is not set
+# CONFIG_PACKAGE_luci-i18n-fwx-firewall-zh-cn is not set
+# CONFIG_PACKAGE_luci-i18n-fwx-mac-blacklist-zh-cn is not set
+# CONFIG_PACKAGE_luci-i18n-fwx-macfilter-zh-cn is not set
+# CONFIG_PACKAGE_luci-i18n-fwx-network-zh-cn is not set
+# CONFIG_PACKAGE_luci-i18n-fwx-record-whitelist-zh-cn is not set
+# CONFIG_PACKAGE_luci-i18n-fwx-record-zh-cn is not set
+# CONFIG_PACKAGE_luci-i18n-fwx-session-stat-zh-cn is not set
+# CONFIG_PACKAGE_luci-i18n-fwx-system-zh-cn is not set
+# CONFIG_PACKAGE_luci-i18n-fwx-traffic-stat-zh-cn is not set
+# CONFIG_PACKAGE_luci-i18n-fwx-user-record-zh-cn is not set
+# CONFIG_PACKAGE_luci-i18n-fwx-user-zh-cn is not set
+# CONFIG_PACKAGE_luci-i18n-fwx-wireless-zh-cn is not set
+# CONFIG_PACKAGE_luci-i18n-mentohust-zh-cn is not set
+# CONFIG_PACKAGE_iptables-mod-fullconenat is not set
+CONFIG_PACKAGE_mentohust=y
+--- stock theme status (expect "is not set" / absent) ---
+# CONFIG_PACKAGE_luci-theme-fanchmwrt is not set

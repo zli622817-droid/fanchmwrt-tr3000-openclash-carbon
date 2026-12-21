@@ -1,0 +1,13 @@
+checking file collections/luci-light/Makefile
+checking file modules/luci-base/ucode/controller/admin/index.uc
+checking file modules/luci-base/ucode/dispatcher.uc
+checking file modules/luci-mod-status/htdocs/luci-static/resources/view/status/include/40_dhcp.js
+checking file modules/luci-mod-status/htdocs/luci-static/resources/view/status/index.js
+checking file themes/luci-theme-bootstrap/ucode/template/themes/bootstrap/header.ut
+patching file collections/luci-light/Makefile
+patching file modules/luci-base/ucode/controller/admin/index.uc
+patching file modules/luci-base/ucode/dispatcher.uc
+patching file modules/luci-mod-status/htdocs/luci-static/resources/view/status/include/40_dhcp.js
+patching file modules/luci-mod-status/htdocs/luci-static/resources/view/status/index.js
+patching file themes/luci-theme-bootstrap/ucode/template/themes/bootstrap/header.ut
+=== speed patch applied ===

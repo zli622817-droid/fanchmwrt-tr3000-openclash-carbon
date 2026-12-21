@@ -1,0 +1,48 @@
+Cloning into 'package/luci-theme-carbon'...
+warning: refs/tags/v1.2.4 7a0ffaf66be274a80282c20c794e71a7e3967e29 is not a commit!
+Note: switching to '700b585541b0d1c4c028f0db1a5e084b47192765'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+Cloning into '/tmp/mentohust'...
+package/luci-app-mentohust:
+Makefile
+htdocs
+po
+root
+
+package/luci-theme-carbon:
+LICENSE
+Makefile
+README.md
+README.zh-CN.md
+docs
+htdocs
+keys
+package-lock.json
+package.json
+po
+preview
+root
+scripts
+styles
+tests
+ucode
+
+package/mentohust:
+Makefile
+files
+src
